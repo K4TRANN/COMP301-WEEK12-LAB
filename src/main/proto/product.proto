@@ -12,8 +12,37 @@
 syntax = "proto3";
 
 // TODO: declare the protobuf package.
+package product;
 // TODO: declare java_package, java_multiple_files and java_outer_classname options.
+option java_package = "com.example.product";
+option java_multiple_files = true;
+option java_outer_classname = "ProductProto";
 
 // TODO: define the messages.
+message Product{
+    int32 productId = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    bool available = 5;
+    string category = 6;
+    float rating = 7;
+}
+
+message ProductRequest {
+  int32 productId = 1;
+}
+
+message ProductListRequest {}
+
+message ProductListResponse{
+  repeated Product products = 1;;
+}
 
 // TODO: define the ProductService RPC methods.
+
+service ProductService {
+  rpc GetProduct(ProductRequest) returns (Product);
+  rpc GetAvailableProducts(ProductListRequest) returns (ProductListResponse);
+  rpc StreamProducts(ProductListRequest) returns (stream Product);
+}
